@@ -34,6 +34,10 @@
     bgDay: 'assets/bg_abbey',
     bgMap: 'assets/bg_map',     // 地図の絵。無ければ bgDay を使う
     bgBattle: 'assets/bg_battle',
+    // 戦う場所の背景。MAP と SIDES の戦いに bg: で書く。書かなければ bgBattle
+    bgBattleHall: 'assets/bg_battle_hall',
+    bgBattleForest: 'assets/bg_battle_forest',
+    bgBattleLava: 'assets/bg_battle_lava',
     bgTrial: 'assets/bg_trial',
     // 会話の場所。無ければ、上の背景で代用する（art.js の INSTEAD）
     bgHall: 'assets/bg_hall',
@@ -173,10 +177,10 @@
   // 列ごとに、どれかひとつを選んで進む。どの道でも、犯人の主張を崩せる証拠がそろう（tests/sim.js で確認）。
   const MAP = [
     [{ type: 'look', card: 'snow', label: '鐘楼：遺体のまわり' }, { type: 'look', card: 'candle', label: '回廊：折れた蝋燭' }],
-    [{ type: 'battle', shadow: 'ember', label: '食堂：消えない灯' }, { type: 'battle', shadow: 'web', label: '鐘楼：ほどけぬ糸' }],
+    [{ type: 'battle', shadow: 'ember', bg: 'bgBattleHall', label: '食堂：消えない灯' }, { type: 'battle', shadow: 'web', label: '鐘楼：ほどけぬ糸' }],
     [{ type: 'talk', card: 'shell', label: 'イルゼと話す' }, { type: 'talk', card: 'prayer', label: 'コレットと話す' }],
     [{ type: 'look', card: 'bell', label: '鐘楼：床の隅' }, { type: 'talk', card: 'listen', label: 'ヴェラと話す' }, { type: 'rest', label: '祈りの部屋' }],
-    [{ type: 'battle', shadow: 'ember', strong: true, label: '食堂：消えない灯' }, { type: 'battle', shadow: 'web', strong: true, label: '回廊：ほどけぬ糸' }],
+    [{ type: 'battle', shadow: 'ember', strong: true, bg: 'bgBattleLava', label: '食堂：消えない灯' }, { type: 'battle', shadow: 'web', strong: true, label: '回廊：ほどけぬ糸' }],
     [{ type: 'rest', label: '祈りの部屋' }, { type: 'event', label: '肖像画の間' }],
     [{ type: 'trial', label: '審問' }],
   ];
@@ -185,7 +189,7 @@
   const PRIZE = { relics: 2, cards: 3 };
   const SIDES = {
     2: { type: 'battle', shadow: 'crave', label: '地下の物置：光をねだる影', prize: { cards: 3, polish: 1 } },
-    3: { type: 'battle', shadow: 'frost', label: '中庭：凍えた灯', prize: { relics: 2, cards: 3 } },
+    3: { type: 'battle', shadow: 'frost', bg: 'bgBattleForest', label: '中庭：凍えた灯', prize: { relics: 2, cards: 3 } },
     5: { type: 'battle', shadow: 'crave', strong: true, label: '閉ざされた書庫：光をねだる影', prize: { relics: 3, polish: 1 } },
   };
   const STRONG = { hp: 1.2, attack: 1 };   // 強い影は、体力が半分になると rage の行動に変わる

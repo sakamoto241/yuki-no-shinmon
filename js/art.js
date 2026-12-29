@@ -129,11 +129,11 @@
     bgBattle: 'linear-gradient(#0c0a0d66,#0c0a0d26 30%,#0c0a0d26 70%,#0c0a0dd9 88%)',
     bgTrial: 'linear-gradient(#0c0a0d73,#0c0a0dbf 55%)',
   };
-  const INSTEAD = { bgMap: 'bgDay', bgHall: 'bgBattle', bgChapel: 'bgTrial', bgRoom: 'bgBattle', bgLibrary: 'bgBattle', bgCell: 'bgTrial', bgEmpty: 'bgBattle' };
+  const INSTEAD = { bgMap: 'bgDay', bgHall: 'bgBattle', bgChapel: 'bgTrial', bgRoom: 'bgBattle', bgLibrary: 'bgBattle', bgCell: 'bgTrial', bgEmpty: 'bgBattle', bgBattleHall: 'bgBattle', bgBattleForest: 'bgBattle', bgBattleLava: 'bgBattle' };
   // dark：文字を真ん中に置く画面では、もっと暗くする
   const background = (key, dark) => {
     const src = loaded[ART[key]] || loaded[ART[INSTEAD[key]]];
-    return src ? `style="background-image:${dark ? SHADE.bgTrial : SHADE[key] || SHADE.talk},url('${src}')"` : '';
+    return src ? `style="background-image:${dark ? SHADE.bgTrial : SHADE[key] || (key.startsWith('bgBattle') ? SHADE.bgBattle : SHADE.talk)},url('${src}')"` : '';
   };
   // 地図の目印に入れる絵。何が見つかるかは、着くまで分からない絵にする。
   const FACES = { shell: 'ilse', prayer: 'colette', listen: 'vera', warmth: 'ilse', nosleep: 'rine', callname: 'vera' };

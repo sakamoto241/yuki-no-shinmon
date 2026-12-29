@@ -96,14 +96,14 @@
     [{ type: 'battle', shadow: 'vigil', label: '反省室：眠れぬ目' }, { type: 'battle', shadow: 'scribe', label: '書庫の奥：名を消す手' }],
     [{ type: 'talk', card: 'warmth', label: 'イルゼと話す' }, { type: 'talk', card: 'nosleep', label: 'リーネと話す' }],
     [{ type: 'look', card: 'thimble', label: '書庫：窓枠' }, { type: 'talk', card: 'callname', label: 'ヴェラと話す' }, { type: 'rest', label: '祈りの部屋' }],
-    [{ type: 'battle', shadow: 'vigil', strong: true, label: '長い廊下：眠れぬ目' }, { type: 'battle', shadow: 'scribe', strong: true, label: '記録室：名を消す手' }],
+    [{ type: 'battle', shadow: 'vigil', strong: true, bg: 'bgBattleHall', label: '長い廊下：眠れぬ目' }, { type: 'battle', shadow: 'scribe', strong: true, label: '記録室：名を消す手' }],
     [{ type: 'rest', label: '祈りの部屋' }, { type: 'event', label: '片づけられた部屋' }],
     [{ type: 'trial', label: '審問' }],
   ];
   const SIDES = {
-    2: { type: 'battle', shadow: 'frost', label: '井戸のそば：凍えた灯', prize: { cards: 3, polish: 1 } },
+    2: { type: 'battle', shadow: 'frost', bg: 'bgBattleForest', label: '井戸のそば：凍えた灯', prize: { cards: 3, polish: 1 } },
     3: { type: 'battle', shadow: 'crave', label: '鐘楼の階段：光をねだる影', prize: { relics: 2, cards: 3 } },
-    5: { type: 'battle', shadow: 'crave', strong: true, label: '黒い扉の前：光をねだる影', prize: { relics: 3, polish: 1 } },
+    5: { type: 'battle', shadow: 'crave', strong: true, bg: 'bgBattleLava', label: '黒い扉の前：光をねだる影', prize: { relics: 3, polish: 1 } },
   };
 
   const EVENT = {

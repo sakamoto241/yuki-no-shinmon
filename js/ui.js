@@ -155,9 +155,9 @@
     },
 
     battle: () => {
-      const foe = s.foe, info = D.SHADOWS[foe.id];
+      const foe = s.foe, info = D.SHADOWS[foe.id], node = s.aside ? D.SIDES[s.row] : D.MAP[s.row - 1][s.path[s.row - 1]];
       return `<section class="trial battle"><header><h2>影との戦い</h2><p>ターン <b>${s.turn}</b></p>${suspicion()}${relicBar()}<nav>${btn('helpBattle', '遊び方')}${soundBtn()}</nav></header>
-        <div class="arena" ${A.background('bgBattle')}>
+        <div class="arena" ${A.background(node && node.bg || 'bgBattle')}>
           <div class="fighter${hit('me')}"><div class="art">${A.body('player')}${pop('me')}</div>
             <p class="name">あなた</p><p>心 <b>${s.heart}</b> / ${R.heart}${s.block ? `　<span class="tag">守り ${s.block}</span>` : ''}</p>${bar(s.heart, R.heart, 'blue')}</div>
           ${quirkText()}
